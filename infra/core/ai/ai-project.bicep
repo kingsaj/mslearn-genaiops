@@ -73,7 +73,7 @@ module applicationInsights '../monitor/applicationinsights.bicep' = if (enableMo
 
 // Always create a new AI Account for now (simplified approach)
 // TODO: Add support for existing accounts in a future version
-resource aiAccount 'Microsoft.CognitiveServices/accounts@2025-06-01' = {
+resource aiAccount 'Microsoft.CognitiveServices/accounts@2026-03-01' = {
   name: !empty(existingAiAccountName) ? existingAiAccountName : 'ai-account-${resourceToken}'
   location: location
   kind: 'AIServices'
@@ -291,7 +291,7 @@ module azureAiSearch '../search/azure_ai_search.bicep' = if (hasSearchConnection
 // Each entry in the `deployments` parameter becomes a real deployment that
 // can be referenced by name from the project (e.g. "gpt-4.1", "gpt-4.1-mini").
 @batchSize(1) // Deploy one at a time to avoid capacity conflicts
-resource modelDeployments 'Microsoft.CognitiveServices/accounts/deployments@2025-06-01' = [
+resource modelDeployments 'Microsoft.CognitiveServices/accounts/deployments@2026-05-01' = [
   for deployment in (deployments ?? []): {
     parent: aiAccount
     name: deployment.name
