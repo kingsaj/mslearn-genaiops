@@ -434,7 +434,7 @@ def main() -> None:
             f"\nTroubleshooting:\n"
             f"  - Verify AZURE_AI_PROJECT_ENDPOINT in .env file\n"
             f"  - Check Azure credentials: az login\n"
-            f"  - Ensure GPT-4.1 model is deployed and accessible\n"
+            f"  - Ensure GPT-5.4 model is deployed and accessible\n"
         )
         print(error_message)
         # Write the error to the results file so it's never left empty
